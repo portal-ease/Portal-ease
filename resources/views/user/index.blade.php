@@ -7,7 +7,7 @@
                 <p class="text-sm text-gray-500">Manage your user accounts.</p>
             </div>
 
-            @if (auth()->user()->hasRole('service_provider'))
+            @if (auth()->user()->hasRole('admin'))
                 <a
                     href="{{ route('portal.user.create', ['portal' => currentPortal()]) }}"
                     class="inline-flex items-center gap-2 rounded-xl bg-green-500 px-5 py-3 text-white shadow transition hover:bg-green-600"
@@ -51,7 +51,7 @@
                                         Chat
                                     </a>
                                 @endif
-                                @if (auth()->user()->hasRole('service_provider'))
+                                @if (auth()->user()->hasRole('admin'))
                                     <a
                                         href="{{ route('portal.user.edit', ['portal' => currentPortal(), 'user' => $user]) }}"
                                         class="inline-flex items-center gap-2 rounded-xl bg-yellow-500 px-4 py-2 text-sm font-medium text-white transition hover:bg-yellow-600"

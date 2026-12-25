@@ -3,7 +3,7 @@
         @if (currentPortal()->features()->where('feature', 'conversations')->where('enabled', true)->exists())
             <livewire:chat-window :portal="currentPortal()" :conversation="$conversationP2p" />
         @endif
-        @if (auth()->user()->hasRole('service_provider'))
+        @if (auth()->user()->hasRole('admin'))
         <div class="h-min-content space-y-4 bg-white p-6 py-15">
             <div>
                 <h3 class="text-sm font-semibold text-gray-500 uppercase">Email</h3>
