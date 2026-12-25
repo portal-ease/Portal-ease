@@ -7,7 +7,7 @@
                 <p class="mt-1 text-sm text-gray-500">Manage and organize the documents in your portal.</p>
             </div>
 
-            @if (auth()->user()->hasRole('service_provider') || auth()->user()->hasRole('admin') || auth()->user()->hasRole('manager'))
+            @if (auth()->user()->hasRole('admin') || auth()->user()->hasRole('manager'))
                 <div class="flex flex-wrap items-center gap-2">
                     <a
                         href="{{ route('portal.file.create', currentPortal()) }}"

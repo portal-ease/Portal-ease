@@ -54,7 +54,7 @@ class ProjectController extends Controller
     {
         $user = Auth::user();
 
-        $canManageProject = $user && ($user->hasRole('service_provider') || $user->hasRole('manager'));
+        $canManageProject = $user && ($user->hasRole('admin') || $user->hasRole('manager'));
 
         $invoicesEnabled = $portal->features()->where('feature', 'invoices')->where('enabled', true)->exists();
 

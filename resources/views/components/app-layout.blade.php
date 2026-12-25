@@ -53,8 +53,8 @@
                 Dashboard
             </a>
 
-            @if (Auth::user()->hasRole('service_provider') || Auth::user()->hasRole('manager') || Auth::user()->hasRole('employee'))
-                @if (Auth::user()->hasRole('service_provider') || Auth::user()->hasRole('manager'))
+            @if (Auth::user()->hasRole('admin') || Auth::user()->hasRole('manager') || Auth::user()->hasRole('employee'))
+                @if (Auth::user()->hasRole('admin') || Auth::user()->hasRole('manager'))
                     <!-- Users -->
                     <a
                         href="{{ route('portal.user.index', $portal) }}"
@@ -234,7 +234,7 @@
                     <x-lucide-book-open width="22" height="22" />
                 </a>
 
-                @if (Auth::user()->hasRole('service_provider'))
+                @if (Auth::user()->hasRole('admin'))
                     <!-- Settings -->
                     <a
                         href="{{ route('portal.edit', $portal) }}"

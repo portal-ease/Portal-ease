@@ -20,7 +20,7 @@ function createUserControllerPortal(): Portal
     ]));
 }
 
-function createUserControllerUser(Portal $portal, string $role = 'service_provider'): User
+function createUserControllerUser(Portal $portal, string $role = 'admin'): User
 {
     Role::findOrCreate($role, 'web');
 
@@ -34,7 +34,7 @@ beforeEach(function () {
     $this->withoutMiddleware(ResolveCurrentPortal::class);
 });
 
-function actingAsPortalUser(Portal $portal, string $role = 'service_provider'): User
+function actingAsPortalUser(Portal $portal, string $role = 'admin'): User
 {
     app(CurrentPortal::class)->set($portal);
 

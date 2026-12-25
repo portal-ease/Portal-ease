@@ -7,7 +7,7 @@
 @if (\Illuminate\Support\Facades\Auth::user() && \Illuminate\Support\Facades\Auth::user()->portal == currentPortal())
     <x-app-layout :portal="currentPortal()">
         <div class="mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-0">
-            @if (Auth::user()->hasRole('service_provider') || Auth::user()->hasRole('manager') || Auth::user()->hasRole('employee'))
+            @if (Auth::user()->hasRole('admin') || Auth::user()->hasRole('manager') || Auth::user()->hasRole('employee'))
                 @if (\Illuminate\Support\Facades\Auth::user()->email_verified_at == null)
                     <!-- Email verification -->
                     <div class="mb-4 flex items-center gap-3 rounded-xl bg-red-600 p-5 shadow-md transition hover:shadow-lg">
@@ -24,7 +24,7 @@
                     </div>
                 @endif
                 <div class="mb-4 grid grid-cols-2 gap-4">
-                    @if (auth()->user()->hasRole('service_provider'))
+                    @if (auth()->user()->hasRole('admin'))
                         <!-- Customers -->
                         <a
                             href="{{ route('portal.user.index', currentPortal()) }}"
@@ -137,7 +137,7 @@
 
                         <div class="flex flex-wrap gap-2">
                             @foreach (currentPortal()->users as $user)
-                                @if ($user->hasRole('service_provider'))
+                                @if ($user->hasRole('admin'))
                                     <a
                                         href="{{
                                             route('portal.user.show', [

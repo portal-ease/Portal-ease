@@ -93,7 +93,7 @@
                     </div>
 
                     {{-- Role --}}
-                    @if (auth()->user()->hasAnyRole(['admin', 'service_provider']))
+                    @if (auth()->user()->hasRole('admin'))
                         <div>
                             <label for="role" class="block font-medium text-gray-700"> Role </label>
 

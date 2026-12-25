@@ -27,7 +27,6 @@ class PortalService
 
             $this->storageService->storePortalLogo($logo, $portal->name);
 
-            $user->assignRole('service_provider');
             $user->assignRole('admin');
 
             Auth::login($user);
