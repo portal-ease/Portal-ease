@@ -5,17 +5,24 @@ namespace App\Services;
 use App\Models\File;
 use App\Models\Portal;
 use App\Models\User;
+use App\Validators\FileStorageValidator;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class FileStorageService
 {
+    public function __construct(
+        private FileStorageValidator $validator,
+    ) {}
+
     /**
      * Store a document in the storage
      */
     public function storeDocument(UploadedFile $upload, bool $visibility): File|string
     {
+        $this->validator->validateDocument($upload);
+
         $disk = config('filesystems.default');
         $path = $upload->store('files', $disk);
 
@@ -28,6 +35,8 @@ class FileStorageService
      */
     public function storePortalLogo(UploadedFile $image, string $portalName): void
     {
+        $this->validator->validatePortalLogo($image);
+
         $disk = config('filesystems.default');
 
         $filename = $portalName.'.'.$image->getClientOriginalExtension();
@@ -41,6 +50,8 @@ class FileStorageService
      */
     public function storeUserProfilePicture(User $user, UploadedFile $upload): File|string
     {
+        $this->validator->validateUserProfilePicture($upload);
+
         $disk = config('filesystems.default');
 
         $filename = $user->name.$user->id.'.'.$upload->getClientOriginalExtension();
