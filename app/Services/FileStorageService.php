@@ -14,7 +14,7 @@ class FileStorageService
 {
     public function __construct(
         private FileStorageValidator $validator,
-    ){}
+    ) {}
 
     /**
      * Store a document in the storage
